@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-10
+### Added
+- **Event System** (`UtilSNR.Event`):
+  - Type-safe, struct-based event bus: `Events.Subscribe<T>`, `Events.Unsubscribe<T>`, `Events.Publish<T>`.
+  - Events are `struct`s implementing the `IDomainEvent` marker interface.
+  - `DomainEventHub` can be instantiated for a local (non-global) event bus.
+  - Subscriptions are cleared on entering Play Mode, so it is safe with Domain Reload disabled.
+  - Editor-only assert against subscribing anonymous delegates (they cannot be unsubscribed).
+  - In the Editor and debug builds, an exception in one listener is logged without
+    stopping the remaining listeners.
+
 ## [1.1.2] - 2026-10-22
 ### Fixed
 - Moved `ShowIfAttribute` to the runtime assembly so runtime components can use it
