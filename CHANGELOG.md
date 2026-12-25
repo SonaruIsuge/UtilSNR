@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1] - 2026-12-25
+### Fixed
+- Singletons now work with Domain Reload disabled, the default in recent Unity versions:
+  - `TSingletonBehaviour`, `TSceneSingletonBehaviour` (and therefore `PoolManager`) no longer return
+    `null` from `Instance` on the second and later plays. The quit flag is now reset on every play.
+  - `TSingleton` creates a new instance on every play instead of keeping data from the previous one.
+
+### Changed
+- Quit state is tracked by the internal `ApplicationState` class. `OnApplicationQuit` in the singleton
+  base classes no longer does anything and is kept only so existing overrides still compile.
+- Removed an unused `UnityEditor` import from the runtime script `MathUtils`.
+
 ## [1.2.0] - 2026-12-10
 ### Added
 - **Event System** (`UtilSNR.Event`):

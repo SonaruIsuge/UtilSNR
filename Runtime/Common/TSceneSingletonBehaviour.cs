@@ -10,7 +10,6 @@ namespace UtilSNR.Common
     public class TSceneSingletonBehaviour<T> : MonoBehaviour where T : MonoBehaviour
     {
         private static T instance = null;
-        private static bool isApplicationQuitting = false;
 
         /// <summary>
         /// Gets the existing instance without creating a new one (may be null).
@@ -24,7 +23,7 @@ namespace UtilSNR.Common
 
         private static T GetInstance()
         {
-            if (isApplicationQuitting)
+            if (ApplicationState.IsQuitting)
                 return null;
 
             if (instance == null)
@@ -60,11 +59,8 @@ namespace UtilSNR.Common
         }
 
         /// <summary>
-        /// Called when the application quits, prevents re-creation during shutdown.
+        /// Does nothing; quitting is tracked by ApplicationState. Kept so existing overrides still compile.
         /// </summary>
-        protected virtual void OnApplicationQuit()
-        {
-            isApplicationQuitting = true;
-        }
+        protected virtual void OnApplicationQuit() { }
     }
 }

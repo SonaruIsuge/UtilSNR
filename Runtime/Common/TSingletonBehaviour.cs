@@ -5,7 +5,6 @@ namespace UtilSNR.Common
     public class TSingletonBehaviour<T> : MonoBehaviour where T : MonoBehaviour
     {
         private static T instance = null;
-        private static bool isApplicationQuitting = false;
 
         /// <summary>
         /// Get the existing instance if it exists, but do not create a new one. (May be null)
@@ -19,7 +18,7 @@ namespace UtilSNR.Common
 
         private static T GetInstance()
         {
-            if (isApplicationQuitting)
+            if (ApplicationState.IsQuitting)
                 return null;
 
             if (instance == null)
@@ -55,9 +54,9 @@ namespace UtilSNR.Common
             }
         }
 
-        protected virtual void OnApplicationQuit()
-        {
-            isApplicationQuitting = true;
-        }
+        /// <summary>
+        /// Does nothing; quitting is tracked by ApplicationState. Kept so existing overrides still compile.
+        /// </summary>
+        protected virtual void OnApplicationQuit() { }
     }
 }
